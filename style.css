@@ -1,0 +1,109 @@
+body {
+    background-color: #d2b48c;
+    color: #2b1d0e;
+    font-family: Georgia, serif;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    text-align: center;
+    padding: 10px;
+}
+
+.main-menu ul {
+    padding: 0;
+    list-style: none;
+}
+
+.main-menu li {
+    display: inline-block;
+    background-color: #8c6239;
+    padding: 8px 18px;
+    margin: 5px;
+    border-radius: 6px;
+}
+
+.main-menu li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.main-menu li.active {
+    background-color: #5c3d1e;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    text-align: center;
+}
+
+p {
+    font-size: 18px;
+    text-align: justify;
+}
+
+.media-block {
+    text-align: center;
+    margin: 20px 0;
+}
+
+img, video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin-top: 40px;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #d2b48c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#loader img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+    .main-menu li {
+        display: block;
+        margin: 5px auto;
+        width: 80%;
+    }
+    .container {
+        padding: 10px;
+    }
+    p {
+        font-size: 16px;
+    }
+}
