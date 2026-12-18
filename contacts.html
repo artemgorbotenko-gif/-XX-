@@ -15,7 +15,7 @@
     <div class="header">
         <nav class="main-menu">
             <ul>
-                <li><a href="greece.html">Греція</a></li>
+                <li><a href="index.html">Греція</a></li>
                 <li><a href="greece2.html">Фото і медіа</a></li>
                 <li class="active"><a href="contacts.html">Контакти</a></li>
             </ul>
@@ -32,6 +32,37 @@
             <li><strong>Email:</strong> artem.gorbatenko@gmail.com</li>
             <li><strong>Місто:</strong> Павлоград</li>
         </ul>
+
+        <div class="feedback-section">
+            <h2>Зворотний зв'язок</h2>
+            <form id="feedback-form" action="https://formspree.io/f/mdezlpra" method="POST">
+                <label for="user-name">Ваше ім'я:</label>
+                <input type="text" id="user-name" name="name" placeholder="Введіть ваше ім'я" required>
+
+                <label for="user-email">Електронна пошта:</label>
+                <input type="email" id="user-email" name="email" placeholder="example@gmail.com" required>
+
+                <label for="message-type">Тип повідомлення:</label>
+                <select id="message-type" name="type">
+                    <option value="Коментар">Коментар</option>
+                    <option value="Відгук">Відгук</option>
+                    <option value="Пропозиція">Пропозиція</option>
+                    <option value="Скарга">Скарга</option>
+                </select>
+
+                <label for="user-message">Текст повідомлення:</label>
+                <textarea id="user-message" name="message" rows="5" placeholder="Напишіть ваше повідомлення..." required></textarea>
+
+                <button type="submit">Надіслати</button>
+            </form>
+
+            <p id="form-status"></p>
+
+            <div class="messages-list">
+                <h3>Надіслані повідомлення</h3>
+                <div id="messages-container"></div>
+            </div>
+        </div>
     </div>
 
     <footer>
@@ -45,6 +76,58 @@
                 document.getElementById("loader").style.display = "none";
             }, 800);
         };
+
+        const form = document.getElementById("feedback-form");
+        const statusText = document.getElementById("form-status");
+        const messagesContainer = document.getElementById("messages-container");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("user-name").value.trim();
+            const type = document.getElementById("message-type").value;
+            const message = document.getElementById("user-message").value.trim();
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: formData,
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (response.ok) {
+                    statusText.textContent = "Дякуємо! Ваше повідомлення успішно надіслано.";
+                    statusText.style.color = "#2e5c1e";
+
+                    const card = document.createElement("div");
+                    card.className = "message-card";
+
+                    const header = document.createElement("div");
+                    header.className = "message-header";
+                    header.textContent = name + " (" + type + ")";
+
+                    const body = document.createElement("p");
+                    body.className = "message-text";
+                    body.textContent = message;
+
+                    card.appendChild(header);
+                    card.appendChild(body);
+                    messagesContainer.prepend(card);
+
+                    form.reset();
+                } else {
+                    statusText.textContent = "Виникла помилка під час надсилання.";
+                    statusText.style.color = "#8b1e1e";
+                }
+            } catch (error) {
+                statusText.textContent = "Помилка з'єднання з сервісом Formspree.";
+                statusText.style.color = "#8b1e1e";
+            }
+        });
     </script>
 
 </body>
